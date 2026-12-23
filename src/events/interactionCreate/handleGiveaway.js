@@ -15,7 +15,6 @@ module.exports = async (interaction) => {
     const targetMessageEmbed = targetMessage.embeds[0];
 
     // Dil bilgisini al
-    const guildLanguage = await LanguageService.getGuildLanguage(interaction.guildId);
     langData = await LanguageService.getLocalizedString(interaction.guildId, "events");
     langData = langData.giveawayHandler 
     switch (action) {

@@ -13,8 +13,18 @@ module.exports = async (interaction) => {
 
     // Dil veritabanında güncelle
     await langDb.findOneAndUpdate({ guildId: interaction.guildId }, { language: interaction.values[0] });
-    let lang = "English"
-    if (interaction.values[0] == "tr") lang = "Türkçe"
+    let lang
+    const key = interaction.values[0];
+    switch (key) {
+        case "tr":
+            lang = "Türkçe"
+            break;
+
+        default:
+            lang = "English"
+            break;
+    }
+    // if (interaction.values[0] == "tr") lang = "Türkçe"
 
     await interaction.reply({ content: `Language preference set to: **${lang}**`, ephemeral: true });
 

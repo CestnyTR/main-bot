@@ -217,14 +217,10 @@ module.exports = {
             return;
         }
         const { options, member, guild, channel } = interaction
-        const subcommand = options.getSubcommand();
-        const query = options.getString("query");
-        const volume = options.getInteger("percent");
+
         const voiceChannel = member.voice.channel;
-        const seconds = options.getInteger("secounds");
-        const loopOptions = options.getString("loop-options")
-        const queue = await client.distube.getQueue(voiceChannel)
         const embed = new EmbedBuilder();
+
         langData = langData.musicSys
         if (!voiceChannel) {
             embed.setColor("Red").setDescription(langData.joinChErr);
@@ -234,6 +230,12 @@ module.exports = {
             embed.setColor("Red").setDescription(langData.diffrentCh.replace("{{channel}}", guild.members.me.voice.channelId))
             return interaction.reply({ embeds: [embed], ephemeral: true })
         }
+        const subcommand = options.getSubcommand();
+        const query = options.getString("query");
+        const volume = options.getInteger("percent");
+        const seconds = options.getInteger("secounds");
+        const loopOptions = options.getString("loop-options")
+        const queue = await client.distube.getQueue(voiceChannel)
         switch (subcommand) {
             case "play":
                 client.distube.play(voiceChannel, query, { textChannel: channel, member: member });
