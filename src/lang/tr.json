@@ -157,6 +157,43 @@
             "approvePermissionError": "Önerileri onaylama izniniz yok",
             "rejectPermissionError": "Önerileri reddetme izniniz yok"
         },
+        "jtcBtns": {
+            "cantUse": "Bu butonu kullanamazsın !",
+            "lockedOpen": "Kanal Bağlantısını Açıldı",
+            "lockedClose": "Kanal Bağlantısını Kapandı",
+            "visible": "Kanal Görünürlük Açıldı",
+            "visibleClose": "Kanal Görünürlük Kapandı",
+            "newParticitantTitle": "Kanal Kullanıcı Sınırlaması",
+            "newParticitant": "Kanalın yeni Katılımcı sayısı: {{num}}",
+            "errParticitant": "Hatalı giriş lütfen 2-100 arasında bir sayı giriniz.",
+            "chanceOwnerTitle": "Kanal Sahibini Değiştir",
+            "particitantText": "Kanalın yeni kullanıcı limiti :(max : 99)",
+            "particitantTextLabel": "10",
+            "chanceOwnerText": "Yeni sahibin kullanıcı ıd'si",
+            "chanceOwnerPlaceHolder": "Kullanıcı Id",
+            "invalidMember": "'❌' Geçersiz üye!",
+            "sameCH": "'❌' Siz ve <@{{targetMember}}> aynı ses kanalında olmalısınız!",
+            "succesOwnerChance": "'✅' Sahibi başarıyla {{targetMember}} olarak değiştirildi!",
+            "msg": {
+                "title": "Katıl-Oluştur Sistemi",
+                "locked": "'🔒' Kilitli",
+                "visible": "'🔎' Görünür",
+                "participantCont": "'👥' Katılımcı Sayısı",
+                "owner": "'🤴' Sahip",
+                "yes": "'✅' Evet",
+                "no": "'❌' Hayır",
+                "description": "Kanal ayarlarınızı yapılandırın",
+                "footer": "> Katıl-Oluştur Sistemi"
+            },
+            "btn": {
+                "lock": "Kanalı Kitle",
+                "unLock": "Kilit Kaldır",
+                "visible": "Kanalı Görünür Yap",
+                "invisible": "Kanalı Görünmez Yap",
+                "participant": "Katılımcı Sayısını Değiştir",
+                "change": "Sahiplik Değiştir"
+            }
+        },
         "suggestBtn": {
             "modalTitle": "Bir öneri oluştur",
             "textInputLabel": "Ne önermek istersiniz?",
@@ -238,7 +275,7 @@
         "userLevelUp": {
             "title": "🌐 Kullanıcı Seviye Atladı",
             "serverName": "Sunucu Adı",
-            "desc": "{{member}} sen **{{level.level}}. seviyeye** yükseldin.",
+            "desc": "{{member}}  **{{level.level}}. seviyeye** yükseldin.",
             "footer": "Seviye Sistemi"
         },
         "messageDeleteLog": {
@@ -269,7 +306,28 @@
             "footer": "Kanal Oluşturuldu",
             "title": ">Kanal Oluşturuldu",
             "name": "Kanal Oluşturuldu",
-            "value": ">Ses kanalınız oluşturuldu \n> **{{newState.member.guild.name}}** sunucusunda \n> Ses kanalınız **<#{{channel.id}}>**"
+            "value": ">Ses kanalınız oluşturuldu \n> **{{newState.member.guild.name}}** sunucusunda \n> Ses kanalınız **<#{{channel.id}}>**",
+            "edit": "Kanal ayarlarınızı düzenleyin",
+            "clickHere": "[Buraya Tıklayın]",
+            "msg": {
+                "title": "Katıl-Oluştur Sistemi",
+                "locked": "'🔒' Kilitli",
+                "visible": "'🔎' Görünür",
+                "participantCont": "'👥' Katılımcı Sayısı",
+                "owner": "'🤴' Sahip",
+                "yes": "'✅' Evet",
+                "no": "'❌' Hayır",
+                "description": "Kanal ayarlarınızı yapılandırın",
+                "footer": "> Katıl-Oluştur Sistemi"
+            },
+            "btn": {
+                "lock": "Kanalı Kitle",
+                "unLock": "Kilit Kaldır",
+                "visible": "Kanalı Görünür Yap",
+                "invisible": "Kanalı Görünmez Yap",
+                "participant": "Katılımcı Sayısını Değiştir",
+                "change": "Sahiplik Değiştir"
+            }
         },
         "jtcOldState": {
             "author": "Katıl Oluştur Sistemi",
@@ -325,14 +383,14 @@
                 "timeoutMessage": "Oyun bitti. {{user}} zamanında cevap vermedi.",
                 "turnMessage": "Şu anda {{user}}'nın sırası.",
                 "picked": "Seçiminiz {{choice}}",
-                "resultMessage": "{{challenger}} {{challengerChoice}} seçti\n{{challenged}} {{challengedChoice}} seçti\n\n{{result}}",
+                "resultMessage": "{{challenger}} {{challengerChoice}} seçti\n{{challenged}} {{challengedChoice}} seçti\n{{result}}",
                 "tieResult": "Berabere",
                 "winResult": "{{winner}} 👑 Kazandı 👑"
             }
         },
         "info": {
             "emojimap": {
-                "title": "Emojiler (Sayfa {currentPage}/{totalPages})",
+                "title": "Emojiler (Sayfa {{currentPage}}/{{totalPages}})",
                 "noEmojis": "Bu sunucuda emojiler yok",
                 "buttonLabels": {
                     "previous": "Önceki",
@@ -341,33 +399,55 @@
             },
             "help": {
                 "helpMenu": {
-                    "placeholder": "Bir konu seçin",
-                    "publicCommands": {
-                        "label": "Genel komutlar",
-                        "description": "Tüm genel komutları gösterir"
+                    "placeholder": "Bir konu seç",
+                    "infoCommands": {
+                        "label": "Bilgi Komutları",
+                        "description": "Bilgi Komutlarını gösterir"
                     },
-                    "moderationCommands": {
-                        "label": "Moderasyon komutları",
-                        "description": "Tüm moderasyon komutlarını gösterir"
+                    "chatGuardCommands": {
+                        "label": "Sohbet Koruma Komutları",
+                        "description": "Sohbet Koruma Komutlarını gösterir"
+                    },
+                    "playGamesCommands": {
+                        "label": "Oyun Oynama Komutları",
+                        "description": "Oyun Oynama Komutlarını gösterir"
+                    },
+                    "modrateSystemCommands": {
+                        "label": "Moderasyon Komutları",
+                        "description": "Tüm Moderasyon Komutlarını gösterir"
+                    },
+                    "levelSystemCommands": {
+                        "label": "Seviye Sistemi Komutları",
+                        "description": "Tüm Seviye Sistemi Komutlarını gösterir"
+                    },
+                    "serverSystemCommands": {
+                        "label": "Sunucu Sistem Komutları",
+                        "description": "Tüm Sunucu Sistem Komutlarını gösterir"
                     },
                     "musicCommands": {
-                        "label": "Müzik komutları",
-                        "description": "Müzik komutlarını gösterir"
+                        "label": "Müzik Komutları",
+                        "description": "Müzik Komutlarını gösterir"
                     },
-                    "funButton": "Eğlence komutları",
-                    "generalCommands": "Geri",
                     "inviteMe": {
-                        "label": "Beni davet et",
+                        "label": "Beni Davet Et",
                         "url": "https://discord.com/api/oauth2/authorize?client_id=1189621583287943199&permissions=8&scope=bot+applications.commands"
                     }
                 },
+                "title": "Komutlar (Sayfa {{currentPage}}/{{totalPages}})",
                 "helpEmbed": "CestnyTR genel komutları, Yönetici komutları, Moderasyon komutları ve Eğlence komutları içeren çok işlevli bir bottur. Yakında Ticket ve diğerleri eklenecek.",
-                "publicCommands": "`/help`: Yardım menüsünü gösterir\n`/avatar`: Avatarı gösterir\n`/askGpt`: Chatgpt'ye bir soru sorar\n`/invite`: Botun davet bağlantısını verir\n`/botStats`: Botun durumunu kontrol eder\n`/mcStats`: Minecraft sunucusunun durumunu kontrol eder\n`/serverInfo`: Sunucu hakkında bilgi verir\n`/userInfo`: Bir kullanıcı hakkında bilgi verir",
-                "funCommands": "`/tweet`: Sahte bir tweet gönderir\n`/meme`: Rastgele bir meme oluşturur\n`/pixelate`: Bir kullanıcının avatarını pixelleştirir\n`/slap`: Bir kullanıcıyı tokatlar",
-                "moderationCommands": "`/ban`: Bir kullanıcıyı yasaklar\n`/unban`: Bir kullanıcının yasağını kaldırır\n`/kick`: Bir kullanıcıyı atar\n`/mute`: Bir kullanıcıyı susturur\n`/unmute`: Bir kullanıcının susturmasını kaldırır\n`/purge`: Belirli sayıda mesajı temizler\n`/setupLogs`: Sunucunuzda log kanalını ayarlar\n`/warningsAdd`: Bir kullanıcıya uyarı ekler\n`/warningsCheck`: Bir kullanıcının kaç uyarısı olduğunu kontrol eder\n`/warningsRemove`: Bir kullanıcının belirli sayıdaki uyarısını temizler\n`/warningsClear`: Bir kullanıcının tüm uyarılarını temizler",
-                "musicCommands": "`/play`: Bir müzik çalar\n`/forward`: Bir müziği ileri sarar\n`/loop`: Bir müziği tekrarlar\n`/nowPlaying`: Şu anda çalınan şarkı hakkında bilgi verir\n`/pause`: Çalınan müziği duraklatır\n`/resume`: Duraklatılmış bir müziği devam ettirir\n`/queue`: Şu anda aktif olan kuyruğunuzu alır\n`/shuffle`: Mevcut çalma listesini karıştırır.\n`/rewind`: Çalınan müziği geri sarar\n`/volume`: Ses seviyesini değiştirir\n`/stop`: Müziği durdurur",
                 "interactErrMenu": "Sadece {{user}} seçim menüsü ile etkileşimde bulunabilir!",
-                "interactErrBtn": "Sadece {{user}} düğmelerle etkileşimde bulunabilir!"
+                "interactErrBtn": "Sadece {{user}} düğmelerle etkileşimde bulunabilir!",
+                "InfoCommands": "`/bilgi` Sunucu bilgi sistemi\n  `/emojimap` Sunucudaki emojilerin listesini görüntüle\n  `/yardim` Komutların listesini ve bot hakkında bilgiyi göster\n  `/sunucu-bilgi` Sunucu hakkında bilgi göster\n  `/kullanici-bilgi` Sunucudaki bir kullanıcı hakkında bilgi bul\n  `/kullanici-bilgi kullanici` Bilgi almak istediğiniz kullanıcı",
+                "ChatGuardCommands": "`/sohbetKoruma` Sohbet korumanı ayarla\n  `/anti-link` Anti-link sistemi ni etkinleştir veya devre dışı bırak ve bağlantı erişimine sahip bir rol belirt\n  `/buyuk-harf` Büyük harfle yazmayı yasaklamayı etkinleştir veya devre dışı bırak\n  `/yavas-mod` Bu sunucu için otomatik rolünü yapılandır\n    `/etkinlestir` Discord sohbet yavaş modunu etkinleştir\n    `/sure` Discord sohbet yavaş modu zamanlayıcısını ayarla (zorunlu)\n    `/kanal` Seçtiğiniz bir Discord sohbet odası için bir zamanlayıcı ayarla\n  `/devre-disi-birak` Discord sohbet yavaş modunu devre dışı bırak\n    `/kanal` Seçtiğiniz bir Discord sohbet odası için bir zamanlayıcı devre dışı bırak\n  `/yasak-kelime` Yasaklı kelimeni ekle\n    `/kelime` Kelime ekle (zorunlu)",
+                "PlayGamesCommands": "`/oyun-oyna` Metin kanalı oyunu oyna\n  `/kumar` Bakiyenizin bir kısmını kumar oyna\n    `/miktar` Kumar oynamak istediğiniz miktar\n  `/tkm` Başka bir kullanıcıyla Taş Kağıt Makas oyna\n    `/kullanici` Oynamak istediğiniz kullanıcı",
+                "ModrateSystemCommands": "`/modrate-sistemi` Sunucu üyelerini düzenle\n  `/at` Bir üyeyi sunucudan at\n    `/hedef-kullanici` Atmak istediğiniz kullanıcı\n    `/sebep` Atmak istediğiniz neden\n  `/tumunu-tasi` Belirtilen kanaldaki tüm üyeleri hedef kanala taşı\n    `/kaynak` Taşınacak üyenin kaynak kanalı\n    `/hedef` Üyenin taşınacağı hedef kanal\n  `/rol-kaldir` Seçili kullanıcıdan tüm rolleri kaldır ve ona kayıt rolü ver\n    `/hedef-kullanici` Rollerini kaldırmak istediğiniz kullanıcı\n  `/zaman-asimi` Bir kullanıcıyı zaman aşımına uğrat\n    `/hedef-kullanici` Zaman aşımına uğratmak istediğiniz kullanıcı\n    `/sure` Zaman aşımı süresi (30d, 1s, 1 gun)\n    `/sebep` Zaman aşımı nedeni\n  `/temizle` Belirli bir hedeften veya kanaldan belirli bir miktarda mesajı temizle\n    `/miktar` Temizlenecek mesaj miktarı (1-100)\n    `/hedef` Mesajları temizlemek için bir hedef seç\n  `/kullanici-adi-degistir` Seçili kullanıcı adını değiştir\n    `/hedef-kullanici` Kullanıcı seç\n    `/ad-belirle` Kullanıcı adını ayarla\n  `/yasakla` Bir üyeyi sunucudan yasakla\n    `/hedef-kullanici` Yasaklamak istediğiniz kullanıcı\n    `/sebep` Yasaklama nedeni",
+                "LevelSystemCommands": "`/seviye-sistemi` Seviye sistemi\n  `/gunluk` Günlük ödüllerini topla\n  `/bakiye` Kendiniz/başka birinin bakiyesini görüntüle\n    `/kullanici` Bakiyesini almak istediğiniz kullanıcı\n  `/seviye` Kendiniz/başka birinin seviyesini göster\n    `/hedef-kullanici` Seviyesini görmek istediğiniz kullanıcı",
+                "ServerSystemCommands": "`/sunucu-sistemi` Sunucu sistemini ayarla\n  `/onerileri-yapilandir` Önerileri yapılandır\n  `/olustur-a-katil` Katılınca oluştur ses kanalı sistemini ayarla veya devre dışı bırak\n    `/kanal` Katılınca oluştur ses kanalı olarak kullanmak istediğiniz kanal\n    `/kategori` Yeni ses kanalının oluşturulacağı kategori\n    `/ses-limiti` Yeni ses kanalının varsayılan limitini ayarla (2-15)\n  `/kayit-kanalini-ayarla` Kayıt kanalını ayarla\n  `/rol-secim-menusunu-etkinlestir` Rol seçim menüsünü etkinleştir, altı rol ekleyebilirsiniz\n    `/rol-turunu-ayarla` Rol türünü ayarla\n    `/rol-icerigini-ayarla` Rol içeriğini ayarla\n    `/maks-secim` Kullanıcının maksimum seçim yapabileceği sayı (1-6)\n    `/min-secim` Kullanıcının minimum seçim yapabileceği sayı (0-2)\n    `/rol-varsayilan-ad` Görünür varsayılan rol adını ayarla\n    `/varsayilan-rolu-ayarla` Varsayılan rolü ayarla\n    `/rol-ilk-ad` Görünür ilk rol adını ayarla, eğer eklerseniz lütfen ilk rolü ayarlayın\n    `/ilk-rolu-ayarla` İlk rolü ayarla\n    `/rol-ikinci-ad` Görünür ikinci rol adını ayarla, eğer eklerseniz lütfen ikinci rolü ayarlayın\n    `/ikinci-rolu-ayarla` İkinci rolü ayarla\n    `/rol-ucuncu-ad` Görünür üçüncü rol adını ayarla, eğer eklerseniz lütfen üçüncü rolü ayarlayın\n    `/ucuncu-rolu-ayarla` Üçüncü rolü ayarla\n    `/rol-dorduncu-ad` Görünür dördüncü rol adını ayarla, eğer eklerseniz lütfen dördüncü rolü ayarlayın\n    `/dorduncu-rolu-ayarla` Dördüncü rolü ayarla\n    `/rol-besinci-ad` Görünür beşinci rol adını ayarla, eğer eklerseniz lütfen beşinci rolü ayarlayın\n    `/besinci-rolu-ayarla` Beşinci rolü ayarla\n  `/kullanici-bilgi-butonu` Bu komut, isim ve yaş hakkında sorular sormak için bir modal oluşturabilir\n  `/günlük-sistemini-ayarla` Günlük kanallarını ayarla\n    `/kanal-secenegi-günlük-kanallar` Manuel günlük kanallarını seçebilirsin\n    `/kategori-ayarla` Kategorini ayarla\n    `/katilma-günlük-kanali` KatılmaGünlük kanalını ayarla\n    `/ayrilma-günlük-kanali` AyrılmaGünlük kanalını ayarla\n    `/ceza-günlük-kanali` CezaGünlük kanalını ayarla\n    `/ekleme-günlük-kanali` EklemeGünlük kanalını ayarla\n    `/seviye-günlük-kanali` SeviyeGünlük kanalını ayarla\n    `/mesaj-günlük-kanali` MesajGünlük kanalını ayarla\n    `/kullanici-günlük-kanali` KullanıcıGünlük kanalını ayarla\n    `/yasaklama-günlük-kanali` YasaklamaGünlük kanalını ayarla\n    `/mod-günlük-kanali` ModGünlük kanalını ayarla\n    `/davet-günlük-kanali` DavetGünlük kanalını ayarla\n    `/sesli-sohbet-günlük-kanali` SesliSohbetGünlük kanalını ayarla\n    `/etiket-günlük-kanali` EtiketGünlük kanalını ayarla\n    `/komut-günlük-kanali` KatılmaGünlük kanalını ayarla\n    `/bir-kanalda-ayarla` Tüm günlükleri tek bir kanalda ayarlayabilirsin. Kullanımdan sonra lütfen kanal izinlerini ayarlamayı unutma\n    `/kategori-ayarla` Kategorini ayarla\n    `/günlük-kanalini-sec` Günlük kanalını ayarla\n    `/otomatik-kanal-ayarla` Tüm günlükleri otomatik olarak ayrı bir kanala ayarlayabilirsin\n    `/kanal-sil` Günlük kanallarını silebilirsin\n  `/hosgeldin-ayarla` Hoş geldin mesajını ayarla veya devre dışı bırak\n    `/hosgeldin-kanali` Hoş geldin mesajlarının gönderileceği kanalı belirt\n    `/kayit-kanali` Kayıt işlemlerinin gerçekleşeceği kanala yönlendir\n  `/destek-talebi-ayarla` Sunucuda bir destek talebi aç\n  `/personel-rolu` İlgileneceğin personel rolü\n  `/otomatik-rol-ayarla` Bu sunucu için otomatik rolünü yapılandır\n    `/kayit-rolu` Katılan kullanıcılara vermek istediğin rol\n  `/cekilis-ayarla` Sunucuda bir çekiliş sistemi oluştur",
+                "MusicCommands": "`/müzik` Müziğini çal\n`/oynat` Buraya bir şarkı adı yaz\n`/sorgu` YouTube URL'sini yapıştır\n`/ses` Şarkı sesini ayarla\n`/yüzde` 10=10%\n`/sira` Müzik sırası\n`/geç` Müziği geç\n`/duraklat` Müziği duraklat\n`/devam` Müziği devam ettir\n`/durdur` Müziği durdur\n  `/şu-anda-oynatilan` Şu anda çalınan\n  `/karıştır` Mevcut çalma listesini karıştır\n  `/ileri` Bir şarkıda ileri sarma\n    `/saniye` İleri sarma için saniye miktarı (10 = 10s)\n  `/geri` Bir şarkıda geri sarma\n    `/saniye` Geri sarma için saniye miktarı (10 = 10s)\n  `/döngü` Döngü seçeneklerini göster\n  `/döngü-seçenekleri` Döngü seçenekleri: kapalı, şarkı, sıra",
+                "buttonLabels": {
+                    "previous": "Önceki",
+                    "next": "Sonraki"
+                }
             },
             "serverInfo": {
                 "permissionError": "Bu komutu yürütmek için yeterli izniniz yok.",

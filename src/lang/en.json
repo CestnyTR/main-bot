@@ -157,6 +157,43 @@
             "approvePermissionError": "You do not have permission to approve suggestions",
             "rejectPermissionError": "You do not have permission to reject suggestions"
         },
+        "jtcBtns": {
+            "cantUse": "You can't use this button!",
+            "lockedOpen": "Channel Lock Opened",
+            "lockedClose": "Channel Lock Closed",
+            "visible": "Channel visible Opened",
+            "visibleClose": "Channel Lock Closed",
+            "newParticitantTitle": "Chance User Limit",
+            "newParticitant": "Channel new Participant count is {{num}}",
+            "errParticitant": "Incorrect entry, please enter a number between 2-100.",
+            "particitantText": "New limit of users :(max : 99)",
+            "particitantTextLabel": "10",
+            "chanceOwnerTitle": "Chance Owner",
+            "chanceOwnerText": "The user ID of the new owner",
+            "chanceOwnerPlaceHolder": "User Id",
+            "invalidMember": "'❌' Invalid member!",
+            "sameCH": "'❌' You and the <@{{targetMember}}> must be in the same voice channel!",
+            "succesOwnerChance": "'✅'Successfully changed the owner to {{targetMember}} !",
+            "msg": {
+                "title": "Join To Create System",
+                "locked": "'🔒'Locked",
+                "visible": "'🔎'Visible",
+                "participantCont": "'👥'Participant Count",
+                "owner": "'🤴'Owner",
+                "yes": "'✅' Yes",
+                "no": "'❌' No",
+                "description": "Set your channel settings",
+                "footer": ">Join To Create System"
+            },
+            "btn": {
+                "lock": "Lock Channel",
+                "unLock": "Unlock Channel",
+                "visible": "Make Visible Channel",
+                "invisible": "Make Invisible Channel",
+                "participant": "Change Participant Count ",
+                "change": "Change Ownership "
+            }
+        },
         "suggestBtn": {
             "modalTitle": "create a suggestion",
             "textInputLabel": "what would you like to suggest ?",
@@ -269,7 +306,28 @@
             "footer": "Channel Created",
             "title": ">Channel Created",
             "name": "Channel Created",
-            "value": ">Your voice Channel has been \n> Created in **{{newState.member.guild.name}}** \n> Your voice Channel is **<#{{channel.id}}>**"
+            "value": ">Your voice Channel has been \n> Created in **{{newState.member.guild.name}}** \n> Your voice Channel is **<#{{channel.id}}>**",
+            "edit": "Edit your channel settings",
+            "clickHere": "[Click Here]",
+            "msg": {
+                "title": "Join To Create System",
+                "locked": "'🔒'Locked",
+                "visible": "'🔎'Visible",
+                "participantCont": "'👥'Participant Count",
+                "owner": "'🤴'Owner",
+                "yes": "'✅' Yes",
+                "no": "'❌' No",
+                "description": "Set your channel settings",
+                "footer": ">Join To Create System"
+            },
+            "btn": {
+                "lock": "Lock Channel",
+                "unLock": "Unlock Channel",
+                "visible": "Make Visible Channel",
+                "invisible": "Make Invisible Channel",
+                "participant": "Change Participant Count ",
+                "change": "Change Ownership "
+            }
         },
         "jtcOldState": {
             "author": "Join To Created System",
@@ -325,7 +383,7 @@
                 "timeoutMessage": "Game over. {{user}} did not respond in time.",
                 "turnMessage": "It's currently {{user}}'s turn now.",
                 "picked": "You picked {{choice}}",
-                "resultMessage": "{{challenger}} picked {{challengerChoice}}\n{{challenged}} picked {{challengedChoice}}\n\n{{result}}",
+                "resultMessage": "{{challenger}} picked {{challengerChoice}}\n{{challenged}} picked {{challengedChoice}}\n{{result}}",
                 "tieResult": "It was a tie",
                 "winResult": "{{winner}} 👑 Won 👑"
             }
@@ -342,32 +400,54 @@
             "help": {
                 "helpMenu": {
                     "placeholder": "Select a topic",
-                    "publicCommands": {
-                        "label": "Public commands",
-                        "description": "Shows all public commands"
+                    "infoCommands": {
+                        "label": "Info Commands",
+                        "description": "Shows the Info Commands"
                     },
-                    "moderationCommands": {
-                        "label": "Moderation commands",
-                        "description": "Shows all moderation commands"
+                    "chatGuardCommands": {
+                        "label": "Chat Guard Commands",
+                        "description": "Shows the Chat Guard Commands"
+                    },
+                    "playGamesCommands": {
+                        "label": "Play Games Commands",
+                        "description": "Shows the Play Games Commands"
+                    },
+                    "modrateSystemCommands": {
+                        "label": "Moderation Commands",
+                        "description": "Shows all Moderation Commands"
+                    },
+                    "levelSystemCommands": {
+                        "label": "Level System Commands",
+                        "description": "Shows all Level System Commands"
+                    },
+                    "serverSystemCommands": {
+                        "label": "Set Server System Commands",
+                        "description": "Shows all Server System Commands"
                     },
                     "musicCommands": {
-                        "label": "Music commands",
-                        "description": "Shows the music commands"
+                        "label": "Music Commands",
+                        "description": "Shows the Music Commands"
                     },
-                    "funButton": "Fun commands",
-                    "generalCommands": "Back",
                     "inviteMe": {
                         "label": "Invite me",
                         "url": "https://discord.com/api/oauth2/authorize?client_id=1189621583287943199&permissions=8&scope=bot+applications.commands"
                     }
                 },
+                "title": "Commands (Page {{currentPage}} of {{totalPages}})",
                 "helpEmbed": "CestnyTR is a multi-function bot with general commands, Admin commands, Moderation commands, Fun commands. Ticket and others will be added soon",
-                "publicCommands": "`/help`: Shows help menu\n`/avatar`: Shows avatar\n`/askGpt`: Ask a question to chatgpt\n`/invite`: Give the bot's invite link\n`/botStats`: Checks the status of the bot\n`/mcStats`: Checks status of a minecraft server\n`/serverInfo`: Gives information about the server\n`/userInfo`: Gives information about a user",
-                "funCommands": "`/tweet`: fake-tweets a post\n`/meme`: Generates a random meme\n`/pixelate`: Pixelate a user's avatar\n`/slap`: Slaps a user",
-                "moderationCommands": "`/ban`: Bans a user\n`/unban`: Unbans a user\n`/kick`: Kicks a user\n`/mute`: Mutes a user\n`/unmute`: Unmutes a user\n`/purge`: Purges specific numbers of messages\n`/setupLogs`: Setups log channel in your server\n`/warningsAdd`: Add warnings to a user\n`/warningsCheck`: Checks numbers of warnings a user has\n`/warningsRemove`: Clears a specific number of warns from a user\n`/warningsClear`: Clear all warns from a user",
-                "musicCommands": "`/play`: Plays a music\n`/forward`: Forwards a music\n`/loop`: Loops a music\n`/nowPlaying`: Shows information about the current playing song\n`/pause`: Pauses the playing music\n`/resume`: Resumes a paused music\n`/queue`: Get the list of your currently active queue\n`/shuffle`: Shuffle current playlist.\n`/rewind`: Rewinds the playing music\n`/volume`: Change the volume\n`/stop`: Stops the music",
                 "interactErrMenu": "Only {{user}} can interact with the select menu!",
-                "interactErrBtn": "Only {{user}} can interact with the buttons!"
+                "interactErrBtn": "Only {{user}} can interact with the buttons!",
+                "InfoCommands": "`/info` The server info system\n  `/emojimap` View the list of emojis on the server\n  `/help` Shows the list of commands and information about the bot\n  `/server-info` Shows info about the server\n  `/user-info` Find information about a user in the guild\n  `/user-info user` The user you want to get information about",
+                "ChatGuardCommands": "`/chatGuard` Set your chat guard\n  `/anti-link` Enable or disable the anti-link system and specify a role with link access.\n  `/capital-letter` Activate or deactivate forbid writing with capital letter\n  `/slow-mode` Configure your auto-role for this server.  \n  `/enable` Enable your Discord chat slow mode    \n  `/duration` Set Discord chat slow mode timer (required)    \n  `/channel` Set a timer for a Discord chat room of your choice  \n  `/disable` Disable your Discord chat slow mode    \n  `/channel` Disable a timer for a Discord chat room of your choice\n  `/forbid-word` Add your forbidden word  \n  `/word` Add word (required)",
+                "PlayGamesCommands": "`/play-games` Play text channel game\n  `/gamble` Gamble some of your balance  \n  `/amount` The amount you want to gamble\n  `/rps` Play Rock Paper Scissors with another user  \n  `/user` The user you want to play with",
+                "ModrateSystemCommands": "`/modrate-system` Moderate server members\n  `/kick` Kicks a member from this server.  \n  `/target-user` The user you want to kick.  \n  `/reason` The reason you want to kick.\n  `/move-all` Move all members in the specified channel to target channel  \n  `/source` The source channel of the member to be moved.  \n  `/target` The target channel to move the member to.\n  `/remove-role` Remove all roles from selected user and give him register role.  \n  `/target-user` The user you want to remove roles.\n  `/timeout` Timeout a user.  \n  `/target-user` The user you want to timeout.  \n  `/duration` Timeout duration (30m, 1h, 1 day).  \n  `/reason` The reason for the timeout.\n  `/clear` Clear a specific amount of messages from a target or channel.  \n  `/amount` Amount of messages to clear. (1-100)  \n  `/target` Select a target to clear their messages.\n  `/chance-user-name` Change your selected user name.  \n  `/target-user` Select user.  \n  `/set-name` Set user name.\n  `/ban` Bans a member from this server.  \n  `/target-user` The user you want to ban.  \n  `/reason` The reason you want to ban.",
+                "LevelSystemCommands": "`/level-system` Level system\n  `/daily` Collect your dailies!\n  `/balance` See yours/someone else's balance  \n  `/user` The user whose balance you want to get.\n  `/level` Shows your/someone's level  \n  `/target-user` The user whose level you want to see.",
+                "ServerSystemCommands": "`/server-system` Set server system\n  `/config-suggestions` Configure suggestions.\n  `/join-to-create` Setup or disable your join to create voice channel system  \n  `/channel` The channel you want to be your join to create voice channel  \n  `/category` The category you want for the new voice channel created in  \n  `/voice-limit` Set default limit for the new voice channel (2-15)\n  `/setup-register` Setup your register Channel  \n  `/activate-role-select-menu` Activate your role select menu, you can add six roles    \n  `/set-role-type` Set your role type    \n  `/set-role-content` Set your role content    \n  `/set-max-choice` User maximum selection (1-6)    \n  `/set-min-choice` User minimum selection (0-2)    \n  `/role-default-name` Set your visible default role name    \n  `/set-default-role` Set your default role    \n  `/role-first-name` Set your first visible role name, if you add this, please set the first role    \n  `/set-first-role` Set your first role    \n  `/role-second-name` Set your visible second role name, if you add this, please set the second role    \n  `/set-second-role` Set your second role    \n  `/role-third-name` Set your visible third role name, if you add this, please set the third role    \n  `/set-third-role` Set your third role    \n  `/role-fourth-name` Set your visible fourth role name, if you add this, please set the fourth role    \n  `/set-fourth-role` Set your fourth role    \n  `/role-fifth-name` Set your visible fifth role name, if you add this, please set the fifth role    \n  `/set-fifth-role` Set your fifth role  \n  `/user-info-button` This command can create a modal to ask questions about name and age\n  `/setup-log-system` Setup your log channels  \n  `/choice-log-channels` You can choose manual log channels    \n  `/set-category` Set your category    \n  `/join-log-channel` Set your joinLog channel    \n  `/left-log-channel` Set your leftLog channel    \n  `/penalty-log-channel` Set your penaltyLog channel    \n  `/adds-log-channel` Set your addsLog channel    \n  `/level-log-channel` Set your levelLog channel    \n  `/message-log-channel` Set your messageLog channel   \n  `/user-log-channel` Set your userLog channel    \n  `/ban-log-channel` Set your banLog channel    \n  `/mod-log-channel` Set your modLog channel    \n  `/invite-log-channel` Set your inviteLog channel    \n  `/voice-chat-log-channel` Set your voiceChatLog channel    \n  `/tag-log-channel` Set your tagLog channel   \n  `/command-log-channel` Set your joinLog channel  \n  `/setup-one-log-channel` You can set all logs in one channel. Please remember to set channel permissions after using    \n  `/set-category` Set your category   \n  `/select-log-channel` Set your log channel    \n  `/create-log-channel` You can automatically set all logs on a separate channel    \n  `/delete-log-channel` You can delete logs channels\n  `/welcome-config` Set your welcome message or disable  \n  `/welcome-channel` Please indicate the channel where you would like the welcome messages to be sent  \n  `/register-channel` Please direct to the channel where you want your registration transactions to take place  \n  `/ticket-setup` Open a ticket in the guild  \n  `/staff-role` The staff role you want to take care of  \n  `/autorole-configure` Configure your auto-role for this server.  \n  `/register-role` The role you want users to get on join  \n  `/giveaway-setup` Create a giveaway system in the guild",
+                "MusicCommands": "`/music` Play your music\n`/play` Write here a song name\n`/query` Paste YouTube URL\n`/volume` Adjust the song volume\n`/percent` 10=10%\n`/queue` Music queue\n`/skip` Skip the music\n`/pause` Pause the music\n`/resume` Resume the music\n`/stop` Stop the music\n  `/now-playing` Now Playing\n  `/shuffle` Shuffle current playlist.\n  `/forward` Forward seconds in a song  \n  `/seconds` Amount of seconds to forward. (10 = 10s)\n  `/rewind` Rewind seconds in a song  \n  `/seconds` Amount of seconds to rewind. (10 = 10s)\n  `/loop` Display loop options  \n  `/loop-options` Loop options: off, song, queue",
+                "buttonLabels": {
+                    "previous": "Previous",
+                    "next": "Next"
+                }
             },
             "serverInfo": {
                 "permissionError": "You don't have enough permissions to execute this command.",
@@ -841,7 +921,7 @@
             },
             "setupRegister": {
                 "name": "setup-register",
-                "description": "Setup your register chanel",
+                "description": "Setup your register Channel",
                 "activateRoleSelectMenu": {
                     "name": "activate-role-select-menu",
                     "description": "Activate your role select menu, you can add six roles",
