@@ -19,7 +19,7 @@ const joinToCreateChannelsSchema = new Schema({
             isLocked: { type: Boolean, default: false, },
             ownerId: { type: String, required: true, },
             isInvisible: { type: Boolean, default: false, },
-            participantNum: { type: Number, default: false, },
+            participantNum: { type: Number, default: 0, },
         },
     ],
 
