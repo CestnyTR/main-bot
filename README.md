@@ -22,7 +22,8 @@ reset a member's roles and change nicknames.
 ### ⚙️ Server systems
 - **Welcome messages** and **auto-role** for new members
 - **Register flow** with a role select menu (up to 6 roles) and a name/age modal
-- **Join-to-create** voice channels with a configurable user limit
+- **Join-to-create** voice channels with a configurable user limit; the channel owner gets a control panel
+  with buttons to lock/unlock, hide/show, change the user limit (2–99) and transfer ownership
 - **Ticket system** with a staff role
 - **Suggestions** and **giveaways** with buttons
 - **Log system:** joins/leaves, bans, moderation actions, messages (edits, deletes, deleted images), invites,
@@ -73,7 +74,7 @@ Node.js · discord.js 14 · CommandKit · MongoDB (Mongoose) · DisTube + Spotif
 | `/server-system` | Welcome, auto-role, register, join-to-create, tickets, suggestions, giveaways, logs |
 | `/level-system` | Daily reward, balance, level card |
 | `/play-games` | Gamble, rock-paper-scissors |
-| `/info` | Help menu, server info, user info, emoji list |
+| `/info` | Help menu (browse commands by category), server info, user info, emoji list |
 
 ## Project structure
 
@@ -90,3 +91,7 @@ src/
 
 This is a personal learning project. YouTube playback depends on `ytdl-core`, which can break when
 YouTube changes its internals.
+
+## License
+
+[MIT](LICENSE)
