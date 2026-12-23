@@ -1,9 +1,10 @@
 const { client, SlashCommandBuilder, ChatInputCommandInteraction, EmbedBuilder, ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits } = require('discord.js');
 const trLang = require("../lang/tr.json").buildCommands.info;
 const enLang = require("../lang/en.json").buildCommands.info;
-const commandLangSetup = require("../lang/commandLangSetup");
+const createCategoryEmbed = require("../utils/helpCommand/createCategoryEmbed")
 const LanguageService = require("../utils/LanguageService");
 let langData
+
 module.exports = {
     data: new SlashCommandBuilder()
         .setName(enLang.name)
@@ -102,22 +103,21 @@ module.exports = {
                     const emojimapEmbed = new EmbedBuilder()
                         .setTitle(langData.title
                             .replace("{{currentPage}}", page + 1)
-                            .replace("{{totalPages}}", totalPages)
+                            .replace("{{totalPages}}", pageSize)
                         )
                         .setDescription(`${emojiList}`);
                     return emojimapEmbed;
                 }
-                const emojimapRow = new ActionRowBuilder()
-                    .addComponents(
-                        new ButtonBuilder()
-                            .setCustomId('previous')
-                            .setLabel(langData.buttonLabels.previous)
-                            .setStyle(ButtonStyle.Primary),
-                        new ButtonBuilder()
-                            .setCustomId('next')
-                            .setLabel((langData.buttonLabels.next))
-                            .setStyle(ButtonStyle.Primary),
-                    );
+                const emojimapRow = new ActionRowBuilder().addComponents(
+                    new ButtonBuilder()
+                        .setCustomId('previous')
+                        .setLabel(langData.buttonLabels.previous)
+                        .setStyle(ButtonStyle.Primary),
+                    new ButtonBuilder()
+                        .setCustomId('next')
+                        .setLabel((langData.buttonLabels.next))
+                        .setStyle(ButtonStyle.Primary),
+                );
 
                 const emojimapMessage = await interaction.reply({ embeds: [generateEmbed(currentPage)], components: [emojimapRow], fetchReply: true, ephemeral: true });
 
@@ -135,131 +135,271 @@ module.exports = {
                             currentPage = 0;
                         }
                     }
-                    await interaction.update({ embeds: [generateEmbed(currentPage)], components: [row], ephemeral: true });
+                    await interaction.update({ embeds: [generateEmbed(currentPage)], components: [emojimapRow], ephemeral: true });
                 });
 
                 emojimapCollector.on('end', async () => {
-                    row.components.forEach((c) => {
+                    emojimapRow.components.forEach((c) => {
                         c.setDisabled(true);
                     });
-                    await emojimapMessage.edit({ components: [row], ephemeral: true });
+                    await emojimapMessage.edit({ components: [emojimapRow], ephemeral: true });
                 });
                 break;
             case "help":
                 langData = langData.help;
-                const helpmenu = new ActionRowBuilder()
-                    .addComponents(
-                        new StringSelectMenuBuilder()
-                            .setCustomId("helpMenu")
-                            .setPlaceholder(langData.placeholder)
-                            .addOptions(
-                                {
-                                    label: langData.helpMenu.publicCommands.label,
-                                    description: langData.helpMenu.publicCommands.description,
-                                    value: "publicCommands"
-                                },
+                const helpmenu = new ActionRowBuilder().addComponents(
+                    new StringSelectMenuBuilder()
+                        .setCustomId("helpMenu")
+                        .setPlaceholder(langData.helpMenu.placeholder)
+                        .addOptions(
+                            {
+                                label: langData.helpMenu.infoCommands.label,
+                                description: langData.helpMenu.infoCommands.description,
+                                value: "infoCommands"
+                            },
+                            {
+                                label: langData.helpMenu.chatGuardCommands.label,
+                                description: langData.helpMenu.chatGuardCommands.description,
+                                value: "chatGuardCommands"
+                            },
+                            {
+                                label: langData.helpMenu.playGamesCommands.label,
+                                description: langData.helpMenu.playGamesCommands.description,
+                                value: "playGamesCommands"
+                            },
+                            {
+                                label: langData.helpMenu.modrateSystemCommands.label,
+                                description: langData.helpMenu.modrateSystemCommands.description,
+                                value: "modrateSystemCommands"
+                            },
+                            {
+                                label: langData.helpMenu.levelSystemCommands.label,
+                                description: langData.helpMenu.levelSystemCommands.description,
+                                value: "levelSystemCommands"
+                            },
+                            {
+                                label: langData.helpMenu.serverSystemCommands.label,
+                                description: langData.helpMenu.serverSystemCommands.description,
+                                value: "serverSystemCommands"
+                            },
+                            {
+                                label: langData.helpMenu.musicCommands.label,
+                                description: langData.helpMenu.musicCommands.description,
+                                value: "musicCommands"
+                            },
+                        ),
+                );
 
-                                {
-                                    label: langData.helpMenu.moderationCommands.label,
-                                    description: langData.helpMenu.moderationCommands.description,
-                                    value: "moderationCommands"
-                                },
-
-                                {
-                                    label: langData.helpMenu.musicCommands.label,
-                                    description: langData.helpMenu.musicCommands.description,
-                                    value: "musicCommands"
-                                },
-                            ),
-                    );
-
-                const funbutton = new ActionRowBuilder()
-                    .addComponents(
-                        new ButtonBuilder()
-                            .setCustomId("funbutton")
-                            .setLabel(langData.helpMenu.funButton)
-                            .setStyle(ButtonStyle.Secondary)
-                    )
-
-                const generalcommands = new ActionRowBuilder()
-                    .addComponents(
-                        new ButtonBuilder()
-                            .setCustomId("back")
-                            .setLabel(langData.helpMenu.generalCommands)
-                            .setStyle(ButtonStyle.Primary)
-                    )
-
-                const inviteme = new ActionRowBuilder()
-                    .addComponents(
-                        new ButtonBuilder()
-                            .setLabel(langData.helpMenu.inviteMe.label)
-                            .setStyle(ButtonStyle.Link)
-                            .setURL(langData.helpMenu.inviteMe.url)
-                    )
+                const inviteme = new ActionRowBuilder().addComponents(
+                    new ButtonBuilder()
+                        .setLabel(langData.helpMenu.inviteMe.label)
+                        .setStyle(ButtonStyle.Link)
+                        .setURL(langData.helpMenu.inviteMe.url)
+                )
 
 
                 const helpEmbed = new EmbedBuilder()
+                    .setTitle("help")
                     .setColor("Blue")
                     .setDescription(langData.helpEmbed)
-                    .setTimestamp()
+                    .setTimestamp();
+                const helpPageRow = new ActionRowBuilder()
+                    .addComponents(
+                        new ButtonBuilder()
+                            .setCustomId('helpPrevious')
+                            .setLabel(langData.buttonLabels.previous)
+                            .setStyle(ButtonStyle.Primary),
+                        new ButtonBuilder()
+                            .setCustomId('helpNext')
+                            .setLabel((langData.buttonLabels.next))
+                            .setStyle(ButtonStyle.Primary),
+                    );
+                const helpPageSize = 10;
+                let helpPages = 10
+                let helpCurrentPage = 0;
+                let infoDatCurrentPage = 0;
 
-                const publicem = new EmbedBuilder()
-                    .setColor("Green")
-                    .setDescription(langData.publicCommands)
-                    .setTimestamp()
+                const infoData = splitStringIntoArray(langData.InfoCommands);
+                const infoDataHelpPages = pageTotalSize(infoData, helpPageSize)
+                let infoEmbedGenerate = helpEmbedGenerate(helpPages, infoDataHelpPages, infoDatCurrentPage, infoData)
+                const infoDataBtn = helpButtonGenerate("infoData");
 
-                const funem = new EmbedBuilder()
-                    .setColor("Yellow")
-                    .setDescription(langData.funCommands)
-                    .setTimestamp()
+                let chatGuardCurrentPage = 0;
+                const ChatGuardEmbed = splitStringIntoArray(langData.ChatGuardCommands);
+                const ChatGuardPages = pageTotalSize(ChatGuardEmbed, helpPageSize)
+                const ChatGuardEmbedGenerate = helpEmbedGenerate(helpPageSize, ChatGuardPages, chatGuardCurrentPage, ChatGuardEmbed)
+                const ChatGuardBtn = helpButtonGenerate("ChatGuard");
 
-                const modem = new EmbedBuilder()
-                    .setColor("Red")
-                    .setDescription(langData.moderationCommands)
-                    .setTimestamp()
+                let playGamesCurrentPage = 0;
+                const PlayGamesEmbed = splitStringIntoArray(langData.PlayGamesCommands);
+                const PlayGamesPages = pageTotalSize(PlayGamesEmbed, helpPageSize)
+                const PlayGamesEmbedGenerate = helpEmbedGenerate(helpPageSize, PlayGamesPages, playGamesCurrentPage, PlayGamesEmbed)
+                const PlayGamesBtn = helpButtonGenerate("PlayGames");
 
-                const musicem = new EmbedBuilder()
-                    .setColor("Purple")
-                    .setDescription(langData.musicCommands)
-                    .setTimestamp()
+                let modrateSystemCurrentPage = 0;
+                const ModrateSystemEmbed = splitStringIntoArray(langData.ModrateSystemCommands);
+                const ModrateSystemPages = pageTotalSize(ModrateSystemEmbed, helpPageSize)
+                const ModrateSystemEmbedGenerate = helpEmbedGenerate(helpPageSize, ModrateSystemPages, modrateSystemCurrentPage, ModrateSystemEmbed)
+                const ModrateSystemBtn = helpButtonGenerate("ModrateSystem");
+
+                let levelSystemCurrentPage = 0;
+                const LevelSystemEmbed = splitStringIntoArray(langData.LevelSystemCommands);
+                const LevelSystemPages = pageTotalSize(LevelSystemEmbed, helpPageSize)
+                const LevelSystemEmbedGenerate = helpEmbedGenerate(helpPageSize, LevelSystemPages, levelSystemCurrentPage, LevelSystemEmbed)
+                const LevelSystemBtn = helpButtonGenerate("LevelSystem");
+
+                let serverSystemCurrentPage = 0;
+                const ServerSystemEmbed = splitStringIntoArray(langData.ServerSystemCommands);
+                const ServerSystemPages = pageTotalSize(ServerSystemEmbed, helpPageSize)
+                const ServerSystemEmbedGenerate = helpEmbedGenerate(helpPageSize, ServerSystemPages, serverSystemCurrentPage, ServerSystemEmbed)
+                const ServerSystemBtn = helpButtonGenerate("ServerSystem");
+
+                let musicCurrentPage = 0;
+                const MusicCommandsEmbed = splitStringIntoArray(langData.MusicCommands);
+                const MusicCommandsPages = pageTotalSize(MusicCommandsEmbed, helpPageSize)
+                const MusicCommandsEmbedGenerate = helpEmbedGenerate(helpPageSize, MusicCommandsPages, musicCurrentPage, MusicCommandsEmbed)
+                const MusicCommandsBtn = helpButtonGenerate("Music");
+
 
                 const helpMessage = await interaction.reply({ embeds: [helpEmbed], components: [helpmenu, inviteme], ephemeral: true })
 
                 const helpCollector = await helpMessage.createMessageComponentCollector()
 
-                helpCollector.on(`collect`, async (i) => {
-                    if (i.customId === 'helpMenu') {
-                        const value = i.values[0];
-                        if (i.user.id !== interaction.user.id) {
-                            return await i.reply({ content: langData.interactErrMenu.replace("{{user}}", interaction.user.tag), ephemeral: true })
+                helpCollector.on(`collect`, async (interaction) => {
+                    if (interaction.customId === 'helpMenu') {
+                        const value = interaction.values[0];
+                        if (interaction.user.id !== interaction.user.id) {
+                            return await interaction.reply({ content: langData.interactErrMenu.replace("{{user}}", interaction.user.tag), ephemeral: true })
                         }
-                        if (value === "publicCommands") {
-                            await i.update({ embeds: [publicem], components: [helpmenu, funbutton, inviteme] })
-                        }
-
-                        if (value === "moderationCommands") {
-                            await i.update({ embeds: [modem], components: [helpmenu, inviteme] })
-                        }
-
-                        if (value === "musicCommands") {
-                            await i.update({ embeds: [musicem], components: [helpmenu, inviteme] })
+                        switch (value) {
+                            case "infoCommands":
+                                await interaction.update({ embeds: [infoEmbedGenerate(infoDatCurrentPage)], components: [infoDataBtn, helpmenu, inviteme] })
+                                break;
+                            case "chatGuardCommands":
+                                await interaction.update({ embeds: [ChatGuardEmbedGenerate(chatGuardCurrentPage)], components: [ChatGuardBtn, helpmenu, inviteme] })
+                                break;
+                            case "playGamesCommands":
+                                await interaction.update({ embeds: [PlayGamesEmbedGenerate(playGamesCurrentPage)], components: [PlayGamesBtn, helpmenu, inviteme] })
+                                break;
+                            case "modrateSystemCommands":
+                                await interaction.update({ embeds: [ModrateSystemEmbedGenerate(modrateSystemCurrentPage)], components: [ModrateSystemBtn, helpmenu, inviteme] })
+                                break;
+                            case "levelSystemCommands":
+                                await interaction.update({ embeds: [LevelSystemEmbedGenerate(levelSystemCurrentPage)], components: [LevelSystemBtn, helpmenu, inviteme] })
+                                break;
+                            case "serverSystemCommands":
+                                await interaction.update({ embeds: [ServerSystemEmbedGenerate(serverSystemCurrentPage)], components: [ServerSystemBtn, helpmenu, inviteme] })
+                                break;
+                            case "musicCommands":
+                                await interaction.update({ embeds: [MusicCommandsEmbedGenerate(musicCurrentPage)], components: [MusicCommandsBtn, helpmenu, inviteme] })
+                                break;
                         }
                     }
+                    switch (interaction.customId) {
+                        case "infoDataNext":
+                            infoDatCurrentPage++;
+                            if (infoDatCurrentPage > infoDataHelpPages - 1) {
+                                infoDatCurrentPage = 0;
+                            }
 
-                    if (i.customId === "funbutton") {
-                        if (i.user.id !== interaction.user.id) {
-                            return await i.reply({ content: langData.interactErrBtn.replace("{{user}}", interaction.user.tag), ephemeral: true })
-                        }
-                        await i.update({ embeds: [funem], components: [helpmenu, generalcommands, inviteme] })
+                            await interaction.update({ embeds: [infoEmbedGenerate(infoDatCurrentPage)], components: [infoDataBtn, helpmenu, inviteme] });
+
+                            break;
+                        case "infoDataPrevious":
+                            infoDatCurrentPage--;
+                            if (infoDatCurrentPage < 0) {
+                                infoDatCurrentPage = infoDataHelpPages - 1;
+                            }
+                            await interaction.update({ embeds: [infoEmbedGenerate(infoDatCurrentPage)], components: [infoDataBtn, helpmenu, inviteme] });
+                            break;
+                        case "ChatGuarddNext":
+                            chatGuardCurrentPage++;
+                            if (chatGuardCurrentPage > ChatGuardPages - 1) {
+                                chatGuardCurrentPage = 0;
+                            } try {
+                                await interaction.update({ embeds: [ChatGuardEmbedGenerate(chatGuardCurrentPage)], components: [ChatGuardBtn, helpmenu, inviteme] });
+                            } catch (error) {
+                                console.error(error);
+                            }
+                            break;
+                        case "ChatGuardPrevious":
+                            chatGuardCurrentPage--;
+                            if (chatGuardCurrentPage < 0) {
+                                chatGuardCurrentPage = ChatGuardPages - 1;
+                            }
+                            await interaction.update({ embeds: [ChatGuardEmbedGenerate(chatGuardCurrentPage)], components: [ChatGuardBtn, helpmenu, inviteme] });
+                            break;
+                        case "PlayGamesNext":
+                            playGamesCurrentPage++;
+                            if (playGamesCurrentPage > PlayGamesPages - 1) {
+                                playGamesCurrentPage = 0;
+                            }
+                            await interaction.update({ embeds: [PlayGamesEmbedGenerate(playGamesCurrentPage)], components: [PlayGamesBtn, helpmenu, inviteme] });
+                            break;
+                        case "PlayGamesPrevious":
+                            playGamesCurrentPage--;
+                            if (playGamesCurrentPage < 0) {
+                                playGamesCurrentPage = PlayGamesPages - 1;
+                            }
+                            await interaction.update({ embeds: [PlayGamesEmbedGenerate(playGamesCurrentPage)], components: [PlayGamesBtn, helpmenu, inviteme] });
+                            break;
+                        case "ModrateSystemNext":
+                            modrateSystemCurrentPage++;
+                            if (modrateSystemCurrentPage > ModrateSystemPages - 1) {
+                                modrateSystemCurrentPage = 0;
+                            }
+                            await interaction.update({ embeds: [ModrateSystemEmbedGenerate(modrateSystemCurrentPage)], components: [ModrateSystemBtn, helpmenu, inviteme] });
+                            break;
+                        case "ModrateSystemPrevious":
+                            modrateSystemCurrentPage--;
+                            if (modrateSystemCurrentPage < 0) {
+                                modrateSystemCurrentPage = ModrateSystemPages - 1;
+                            }
+                            await interaction.update({ embeds: [ModrateSystemEmbedGenerate(modrateSystemCurrentPage)], components: [ModrateSystemBtn, helpmenu, inviteme] });
+                            break;
+                        case "LevelSystemNext":
+                            levelSystemCurrentPage++;
+                            if (levelSystemCurrentPage > LevelSystemPages - 1) {
+                                levelSystemCurrentPage = 0;
+                            }
+                            await interaction.update({ embeds: [LevelSystemEmbedGenerate(levelSystemCurrentPage)], components: [LevelSystemBtn, helpmenu, inviteme] });
+                            break;
+                        case "LevelSystemPrevious":
+                            levelSystemCurrentPage--;
+                            if (levelSystemCurrentPage < 0) {
+                                levelSystemCurrentPage = LevelSystemPages - 1;
+                            }
+                            await interaction.update({ embeds: [LevelSystemEmbedGenerate(levelSystemCurrentPage)], components: [LevelSystemBtn, helpmenu, inviteme] });
+                            break;
+                        case "ServerSystemNext":
+                            serverSystemCurrentPage++;
+                            if (serverSystemCurrentPage > ServerSystemPages - 1) {
+                                serverSystemCurrentPage = 0;
+                            }
+                            await interaction.update({ embeds: [ServerSystemEmbedGenerate(serverSystemCurrentPage)], components: [ServerSystemBtn, helpmenu, inviteme] });
+                            break;
+                        case "ServerSystemPrevious":
+                            serverSystemCurrentPage--;
+                            if (serverSystemCurrentPage < 0) {
+                                serverSystemCurrentPage = ServerSystemPages - 1;
+                            }
+                            await interaction.update({ embeds: [ServerSystemEmbedGenerate(serverSystemCurrentPage)], components: [ServerSystemBtn, helpmenu, inviteme] });
+                            break;
+                        case "MusicNext":
+                            musicCurrentPage++;
+                            if (musicCurrentPage > MusicCommandsPages - 1) {
+                                musicCurrentPage = 0;
+                            }
+                            await interaction.update({ embeds: [MusicCommandsEmbedGenerate(musicCurrentPage)], components: [MusicCommandsBtn, helpmenu, inviteme] });
+                            break;
+                        case "MusicPrevious":
+                            musicCurrentPage--;
+                            if (musicCurrentPage < 0) {
+                                musicCurrentPage = MusicCommandsPages - 1;
+                            }
+                            await interaction.update({ embeds: [MusicCommandsEmbedGenerate(musicCurrentPage)], components: [MusicCommandsBtn, helpmenu, inviteme] });
+                            break;
                     }
-
-                    if (i.customId === "back") {
-                        if (i.user.id !== interaction.user.id) {
-                            return await i.reply({ content: langData.interactErrBtn.replace("{{user}}", interaction.user.tag), ephemeral: true })
-                        }
-                        await i.update({ embeds: [publicem], components: [helpmenu, funbutton, inviteme] })
-                    }
-
                 })
                 break;
             case "server-info":
@@ -300,7 +440,6 @@ module.exports = {
                     .setColor('Green')
                     .setTitle(langData.title.replace("{{username}}", user.username))
                     .setThumbnail(userAvatar)
-
                     .addFields(
                         {
                             name: langData.joinedDiscord,
@@ -344,4 +483,42 @@ module.exports = {
         }
 
     }
+}
+
+
+function splitStringIntoArray(inputString) {
+    return inputString.split('\n').map(line => line.trim()).filter(Boolean);
+}
+
+function helpEmbedGenerate(helpPageSize, totalPageSize, page, data) {
+    return (page) => {
+        const start = page * helpPageSize;
+        const end = start + helpPageSize;
+        const helpList = data.slice(start, end).join('\n');
+
+        const infoEmbed = new EmbedBuilder()
+            .setTitle(langData.title
+                .replace("{{currentPage}}", page + 1)
+                .replace("{{totalPages}}", totalPageSize)
+            )
+            .setDescription(`${helpList}`);
+
+        return infoEmbed;
+    };
+}
+function helpButtonGenerate(name) {
+    return new ActionRowBuilder()
+        .addComponents(
+            new ButtonBuilder()
+                .setCustomId(name + 'Previous')
+                .setLabel(langData.buttonLabels.previous)
+                .setStyle(ButtonStyle.Primary),
+            new ButtonBuilder()
+                .setCustomId(name + 'Next')
+                .setLabel((langData.buttonLabels.next))
+                .setStyle(ButtonStyle.Primary),
+        );
+}
+function pageTotalSize(data, helpPageSize) {
+    return Math.ceil(data.length / helpPageSize);
 }
