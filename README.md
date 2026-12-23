@@ -34,7 +34,8 @@ reset a member's roles and change nicknames.
 XP for chatting, levels, daily rewards and balance; gamble and rock-paper-scissors against other members.
 
 ### 🌐 Languages
-Each server picks its language (English / Turkish); slash commands are localized too.
+When the bot joins a server it posts a language select menu (English / Turkish); the choice is stored per
+server in MongoDB and all replies follow it. Slash command names and descriptions are localized too.
 
 ## Tech stack
 
@@ -60,21 +61,22 @@ Node.js · discord.js 14 · CommandKit · MongoDB (Mongoose) · DisTube + Spotif
    ```bash
    node src/index.js
    ```
-   Slash commands are registered automatically on startup.
+   Slash commands are registered automatically on startup. For development with auto-restart use
+   `npx nodemon src/index.js` (on Windows: `run.cmd`).
 
 > `canvas` needs native build tools. On Linux: `sudo apt install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev`
 
 ## Command groups
 
-| Command | What it does |
+| Command | Subcommands |
 |---|---|
-| `/music` | Music playback and queue controls |
-| `/modrate-system` | Kick, ban, timeout, clear, move-all, remove roles, rename |
-| `/chat-guard-system` | Anti-link, all-caps filter, slow mode, forbidden words |
-| `/server-system` | Welcome, auto-role, register, join-to-create, tickets, suggestions, giveaways, logs |
-| `/level-system` | Daily reward, balance, level card |
-| `/play-games` | Gamble, rock-paper-scissors |
-| `/info` | Help menu (browse commands by category), server info, user info, emoji list |
+| `/music` | `play`, `pause`, `resume`, `stop`, `skip`, `queue`, `now-playing`, `volume`, `shuffle`, `forward`, `rewind`, `loop` |
+| `/modrate-system` | `kick`, `ban`, `timeout`, `clear`, `move-all`, `remove-role`, `chance-user-name` |
+| `/chat-guard-system` | `anti-link`, `capital-letter`, `slow-mode`, `forbid-word` |
+| `/server-system` | `welcome-config`, `autorole-configure`, `setup-register`, `join-to-create`, `ticket-setup`, `config-suggestions`, `giveaway-setup`, `setup-log-system` |
+| `/level-system` | `daily`, `balance`, `level` |
+| `/play-games` | `gamble`, `rps` |
+| `/info` | `help` (browse commands by category), `server-info`, `user-info`, `emojimap` |
 
 ## Project structure
 
